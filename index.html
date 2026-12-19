@@ -251,7 +251,7 @@ applyLang();
 
 <script type="module">
 /* ====== SOZLASH: bot username va Mini App qisqa nomini yozing ====== */
-const BOT="YOUR_BOT_USERNAME", APP="";   // masalan BOT="mening_bot", APP="app" (agar Main Mini App bo'lsa APP bo'sh qoladi)
+const BOT="Chesst1me_bot", APP="";   // masalan BOT="mening_bot", APP="app" (agar Main Mini App bo'lsa APP bo'sh qoladi)
 /* ================================================================== */
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -264,7 +264,7 @@ const me=String(U.id||gid0);
 await signInAnonymously(getAuth(app));
 await set(R("users/"+me),{name:NAME,photo:U.photo_url||"",elo:S.elo});
 onValue(R(".info/connected"),s=>{if(s.val()){const p=R("presence/"+me);onDisconnect(p).set(false).then(()=>set(p,true))}});
-window.inviteLink=()=>BOT==="YOUR_BOT_USERNAME"?"":"https://t.me/"+BOT+(APP?"/"+APP:"")+"?startapp=f_"+me;
+window.inviteLink=()=>BOT===""?"":"https://t.me/"+BOT+(APP?"/"+APP:"")+"?startapp=f_"+me;
 const sp=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param;
 if(sp&&sp.startsWith("f_")){const f=sp.slice(2);if(f&&f!==me){await update(ref(db),{["friends/"+me+"/"+f]:true,["friends/"+f+"/"+me]:true});toast(T("added"))}}
 window.FR={};
