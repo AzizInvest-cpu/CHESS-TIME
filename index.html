@@ -5,7 +5,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <style>
-:root{--bg:#1c1c1e;--card:#2a2a2d;--tx:#eee;--mu:#9a9a9f;--ac:#7cb342}
+:root{--bg:#1c1c1e;--card:rgba(26,33,29,.82);--tx:#eee;--mu:#9a9a9f;--ac:#7cb342}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;padding:10px 10px 90px}
 .v{display:none}.v.on{display:block}
@@ -41,16 +41,11 @@ input[type=range]{width:100%;accent-color:var(--ac);height:30px}
 .hint::after{content:"";position:absolute;left:36%;top:36%;width:28%;height:28%;border-radius:50%;background:rgba(30,15,0,.3)}
 .bd{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;color:#fff}
 /* ===== Game review (chess.com-style) ===== */
-#rvbg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#0d3a1f 0%,#17592d 48%,#0a2614 100%)}
-#rvbg::before{content:"";position:absolute;left:-45%;right:-45%;bottom:-6%;height:62%;background:repeating-conic-gradient(#0f4524 0 25%,#d6d9d4 0 50%) 0 0/120px 120px;transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;opacity:.85}
-#rvbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(0,0,0,0) 28%,rgba(0,0,0,.6) 100%)}
-#rvbg img{position:absolute;opacity:.5;filter:blur(2.5px) drop-shadow(0 10px 18px rgba(0,0,0,.6))}
-#rvg1{left:-10%;top:3%;width:52%}#rvg2{right:-8%;bottom:8%;width:50%}
-#rv>:not(#rvbg){max-width:480px;margin-left:auto;margin-right:auto}
+#rv>*{max-width:480px;margin-left:auto;margin-right:auto}
 #rvh{position:relative;display:flex;align-items:center;justify-content:center;height:40px;font-weight:700;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 #rvh .back{position:absolute;left:-6px;top:0;height:40px;padding:0 10px;text-shadow:none}
 #rv[data-ph=scan] .ph-sum,#rv[data-ph=scan] .ph-rev,#rv[data-ph=sum] .ph-scan,#rv[data-ph=sum] .ph-rev,#rv[data-ph=sum] #rvw,#rv[data-ph=rev] .ph-scan,#rv[data-ph=rev] .ph-sum{display:none}
-.rvp{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:14px;padding:12px;margin:8px auto}
+.rvp{background:rgba(0,0,0,.45);border-radius:14px;padding:12px;margin:8px auto}
 #rvs{font-size:14px;font-weight:600;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .pb{height:8px;background:rgba(255,255,255,.16);border-radius:6px;overflow:hidden;margin-top:9px}
 .pb i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#8bc34a,#d4ec9c);transition:width .15s}
@@ -61,7 +56,7 @@ input[type=range]{width:100%;accent-color:var(--ac);height:30px}
 #rsq{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
 #rpc,#rbd,#rar{position:absolute;inset:0;pointer-events:none}
 #rar{width:100%;height:100%;overflow:visible}
-#rvb.scan .pc{transition:transform .09s linear,opacity .15s}
+#rvb.scan .pc{transition:transform .09s linear,opacity .15s}#rvb.scan .pc img{filter:none}
 .sq.hl::before{content:"";position:absolute;inset:0;background:var(--hc)}
 .bi{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--bc);color:#fff;font-style:normal;font-weight:800;font-size:12px;line-height:1;letter-spacing:-.05em;box-shadow:0 1px 3px rgba(0,0,0,.45)}
 .bi svg{width:1.05em;height:1.05em;fill:#fff}
@@ -127,7 +122,26 @@ body:has(#game.on){padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .a{flex:none;width:74px;text-align:center;font-size:12px;padding:8px 4px;border-radius:10px;background:#333;opacity:.35}.a.on{opacity:1;background:#3b4a2c}.a b{display:block;font-size:24px}
 .ib{background:#3a3a3d;border:0;border-radius:50%;width:38px;height:38px;font-size:18px;margin-bottom:2px}.av{position:relative}.dot{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;border:2px solid var(--card);background:#777}.dot.on{background:#7cb342}
 .back{font-size:26px;padding:0 8px 6px;background:none;border:0;color:var(--tx)}
+#appbg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,rgba(0,0,0,0) 30%,rgba(0,0,0,.5) 100%),linear-gradient(180deg,#0f4a27 0%,#17592d 50%,#0b2d17 100%)}
+#appbg img{position:absolute;opacity:.34}
+#appg1{left:-14%;top:-3%;width:50%;transform:rotate(-14deg)}#appg2{right:-12%;bottom:5%;width:54%;transform:rotate(11deg)}#appg3{left:7%;bottom:13%;width:25%;transform:rotate(-8deg);opacity:.26}
+/* game-over modal */
+#modal .card.mc{position:relative;overflow:hidden;padding:0 18px 18px;background:#232826;border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 50px rgba(0,0,0,.6);animation:mcin .45s cubic-bezier(.3,1.4,.5,1)}
+.mc::before{content:"";display:block;height:128px;margin:0 -18px;background:linear-gradient(180deg,var(--mcc),transparent)}
+.mc.w{--mcc:rgba(124,179,66,.55);--mcb:#8bc34a}.mc.l{--mcc:rgba(217,69,59,.5);--mcb:#ef7b7b}.mc.d{--mcc:rgba(150,150,160,.45);--mcb:#9a9a9f}
+.mic{position:relative;margin:-92px auto 8px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;background:#2f3532;border:3px solid var(--mcb);box-shadow:0 0 0 6px rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.45);animation:micp .6s cubic-bezier(.3,1.8,.5,1) .15s both}
+#mt{margin:6px 0 2px;font-size:27px;color:var(--mcb)}
+#mpl{color:var(--mu);font-size:13px;margin-bottom:12px}
+#mx{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 16px}
+.chp{background:rgba(255,255,255,.08);border-radius:10px;padding:6px 11px;font-size:13px;font-weight:700}.chp .up{color:#9ccc65}.chp .dn{color:#ef7b7b}
+#modal .btn.wide{height:52px;font-size:17px;margin:0 0 8px}
+#cfx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#cfx i{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;animation:cfall linear forwards}
+@keyframes cfall{to{transform:translateY(105vh) rotate(560deg)}}
+@keyframes mcin{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes micp{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
 </style></head><body>
+<div id="appbg"><img id="appg1" alt=""><img id="appg2" alt=""><img id="appg3" alt=""></div>
 
 <div id="home" class="v on">
   <div style="display:flex;justify-content:flex-end;gap:8px"><button class="ib" id="lbtn">🏆</button><button class="ib" id="fbtn">👥</button></div>
@@ -160,7 +174,6 @@ body:has(#game.on){padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 </div>
 
 <div id="rv" class="v" data-ph="scan">
-  <div id="rvbg"><img id="rvg1" alt="" onerror="this.style.display='none'"><img id="rvg2" alt="" onerror="this.style.display='none'"></div>
   <div id="rvh"><button class="back" id="rvback">←</button><span data-t="rvt"></span></div>
   <div class="ph-rev" id="rvcoach"></div>
   <div class="ph-scan rvp" id="rvscan"><div id="rvs"></div><div class="pb"><i id="rvpb"></i></div></div>
@@ -200,13 +213,13 @@ body:has(#game.on){padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 
 <div id="inv"><div class="card"><div style="font-size:42px">♟</div><h3 id="invt"></h3><div class="acts"><button class="btn g" id="invn" data-t="decl"></button><button class="btn" id="invy" data-t="acc"></button></div></div></div>
 
-<div id="modal"><div class="card"><div style="font-size:42px" id="mi"></div><h2 id="mt"></h2><p id="mx"></p>
-  <button class="btn" id="mr" data-t="rev" style="width:100%;margin-bottom:6px"></button>
-  <div class="acts"><button class="btn g" id="mh" data-t="home"></button><button class="btn" id="ma" data-t="again"></button></div></div></div>
+<div id="modal"><div id="cfx"></div><div class="card mc" id="mcard"><div class="mic" id="mi"></div><h2 id="mt"></h2><div id="mpl"></div><div id="mx"></div>
+  <button class="btn wide" id="mr" data-t="rev"></button>
+  <div class="acts" style="margin-top:0"><button class="btn g" id="mh" data-t="home"></button><button class="btn" id="ma" data-t="again"></button></div></div></div>
 
 <script>
 const tg=window.Telegram&&Telegram.WebApp;
-if(tg){tg.ready();tg.expand();try{tg.setHeaderColor("#1c1c1e");tg.setBackgroundColor("#1c1c1e")}catch(e){}}
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor("#0f4a27");tg.setBackgroundColor("#0f4a27")}catch(e){}}
 const $=id=>document.getElementById(id);
 const L={
 en:{play:"Play",news:"Chess news",ach:"Achievements",mode:"Mode",bot:"vs Bot",friend:"With friend",online:"Online",soon:"soon",time:"Time (min)",level:"Bot level",start:"Start",resign:"Resign",win:"You won!",lose:"You lost",draw:"Draw",home:"Home",again:"Play again",wxp:"Weekly XP",txp:"Total XP",loading:"Loading engine...",think:"Thinking...",games:"Games",wins:"Wins",days:"days",gain:"XP",joined:"Joined",invF:"Invite a friend",invite:"Invite",onl:"online",offl:"offline",friends:"Friends",invTxt:"invites you to play",acc:"Accept",decl:"Decline",declined:"Invitation declined",added:"Friend added!",share:"Play chess with me!",nofr:"No friends yet. Tap the button below to invite one.",lb:"Weekly ranking",lbNote:"Resets every Monday at 00:01 (Tashkent time)",you:"You",empty:"No players yet",rev:"Review",analyzing:"Analyzing",brilliant:"Brilliant",great:"Great",best:"Best",good:"Good",inacc:"Inaccuracy",mistake:"Mistake",blunder:"Blunder",bestwas:"Best was",hist:"Game history",moves:"moves",options:"Options",flip:"Flip board",sndOn:"Sound: on",sndOff:"Sound: off",close:"Close",cres:"Resign this game?",draw:"Draw",offer:"offers a draw",dno:"Draw offer declined",dsent:"Draw offer sent",won:"Won"},
@@ -236,7 +249,7 @@ function applyLang(){document.documentElement.lang=S.lang;document.querySelector
 document.querySelectorAll("[data-l]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();S.lang=e.dataset.l;save();applyLang()});
 
 function wood(base,d,seed){const s=`<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.28 0.007' numOctaves='3' seed='${seed}'/><feColorMatrix values='0 0 0 0 ${d[0]} 0 0 0 0 ${d[1]} 0 0 0 0 ${d[2]} 1.5 0 0 0 -.5'/></filter><rect width='240' height='240' fill='${base}'/><rect width='240' height='240' filter='url(#f)' opacity='.55'/></svg>`;return 'url("data:image/svg+xml,'+encodeURIComponent(s)+'")'}
-const rs=document.documentElement.style;rs.setProperty("--wl",wood("#e0be8c",[.55,.36,.16],3));rs.setProperty("--wd",wood("#97643a",[.25,.12,.04],7));
+const rs=document.documentElement.style;[["--wl",wood("#e0be8c",[.55,.36,.16],3)],["--wd",wood("#97643a",[.25,.12,.04],7)]].forEach(([k,v])=>{rs.setProperty(k,v);const m=v.match(/^url\("([\s\S]*)"\)$/);if(!m)return;const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=240;c.getContext("2d").drawImage(im,0,0);rs.setProperty(k,'url("'+c.toDataURL("image/jpeg",.92)+'")')}catch(e){}};im.src=m[1]});
 
 let AC,M;
 function tone(f,d,v,ty,f2){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=ty||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(M);o.start();o.stop(t+d)}
@@ -245,9 +258,9 @@ function knock(v,fr,len){const n=AC.sampleRate*len|0,b=AC.createBuffer(1,n,AC.sa
  s.buffer=b;s.connect(f1);f1.connect(f2);f2.connect(g);g.connect(M);s.start()}
 function snd(k){if(S.mute)return;try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();M=AC.createDynamicsCompressor();M.connect(AC.destination)}if(AC.state==="suspended")AC.resume();
  const r=.92+Math.random()*.16;
- if(k==="m"){knock(2.4,520*r,.08);tone(100*r,.17,.9,"sine",52*r);tone(210*r,.06,.35,"triangle",120*r)}
- else if(k==="c"){knock(3.2,430*r,.1);setTimeout(()=>knock(2.2,620*r,.06),55);tone(82*r,.24,1.1,"sine",44*r);tone(170*r,.08,.4,"triangle",95*r)}
- else if(k==="k"){knock(2.4,520*r,.08);tone(100*r,.17,.9,"sine",52*r);setTimeout(()=>tone(740,.22,.16),70)}
+ if(k==="m"){knock(2.2,430*r,.075);knock(1,1600*r,.012);tone(165*r,.2,1,"sine",90*r);tone(118*r,.27,.6,"sine",68*r);tone(330*r,.09,.34,"triangle",205*r)}
+ else if(k==="c"){knock(3,360*r,.11);setTimeout(()=>knock(2,540*r,.07),45);knock(1.2,1500*r,.014);tone(140*r,.3,1.25,"sine",72*r);tone(98*r,.34,.7,"sine",56*r);tone(285*r,.11,.45,"triangle",165*r)}
+ else if(k==="k"){knock(2.2,430*r,.075);knock(1,1600*r,.012);tone(165*r,.2,1,"sine",90*r);tone(118*r,.27,.6,"sine",68*r);setTimeout(()=>tone(740,.22,.16),70)}
  else{tone(523,.3,.22);setTimeout(()=>tone(659,.3,.22),140);setTimeout(()=>tone(784,.5,.22),280)}}catch(e){}}
 
 const NAME=U.first_name||"Player";
@@ -292,6 +305,7 @@ fetch(SF).then(r=>r.text()).then(c=>{SFC=c;eng=new Worker(URL.createObjectURL(ne
 let game=new Chess(),G={over:true},VIEW=null,sel=null,lastMove=[],flip=false,P={},Q={},dr=null;
 const GLYPH={k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
 const PIECE=(c,t,s)=>"https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/piece/"+(s||"maestro")+"/"+c+t.toUpperCase()+".svg";
+[["appg1","b","n"],["appg2","w","b"],["appg3","w","p"]].forEach(([id,c,t])=>{const im=$(id);im.onerror=()=>{im.style.display="none"};im.src=PIECE(c,t)});
 const xy=sq=>{const f=sq.charCodeAt(0)-97,r=+sq[1]-1;return flip?[7-f,r]:[f,7-r]};
 const place=(el,sq)=>{const[c,r]=xy(sq);el.style.transform=`translate(${c*100}%,${r*100}%)`};
 function mkPiece(p,sq,host,pl){const el=document.createElement("div");el.className="pc";const img=new Image();img.src=PIECE(p.color,p.type);img.draggable=false;
@@ -357,8 +371,9 @@ function finish(res){if(G.over)return;G.over=true;thinking=false;updStat();clear
  LAST={moves:game.history({verbose:true}).map(m=>m.from+m.to+(m.promotion||"")),color:G.color,opp:$("oname").textContent,res,net:!!G.net,t:Date.now()};$("mr").style.display=LAST.moves.length>1?"":"none";
  if(G.net&&window.net){net.save(LAST);net.cleanup(G.gid)}
  if(res!=="d")snd("e");
- $("mi").textContent=res==="w"?"🏆":res==="d"?"🤝":"😔";$("mt").textContent=T(res==="w"?"win":res==="d"?"draw":"lose");
- const d=S.elo-old;$("mx").textContent=`+${xp} ${T("gain")}`+(G.net?` · ♟ ${S.elo} (${d>=0?"+":""}${d})`:"");G.fxr=res;if(VIEW!==null){VIEW=null;sync();updList()}setTimeout(()=>endFx(res),250);setTimeout(()=>$("modal").classList.add("on"),1700)}
+ $("mi").textContent=res==="w"?"🏆":res==="d"?"🤝":"😔";$("mcard").className="card mc "+(res==="w"?"w":res==="d"?"d":"l");$("mpl").textContent=NAME+"  vs  "+$("oname").textContent+" · "+LAST.moves.length+" "+T("moves");$("mt").textContent=T(res==="w"?"win":res==="d"?"draw":"lose");
+ const d=S.elo-old;$("mx").innerHTML=`<span class="chp">+${xp} ${T("gain")}</span>`+(G.net?`<span class="chp">♟ ${S.elo} <span class="${d>=0?"up":"dn"}">${d>=0?"+":""}${d}</span></span>`:"");G.fxr=res;if(VIEW!==null){VIEW=null;sync();updList()}setTimeout(()=>endFx(res),250);setTimeout(()=>{$("modal").classList.add("on");if(res==="w")confetti();else $("cfx").innerHTML=""},1700)}
+function confetti(){const h=$("cfx"),cs=["#8bc34a","#ffd54f","#4a90d9","#ef7b7b","#26c9c3"];h.innerHTML="";for(let i=0;i<22;i++){const e=document.createElement("i");e.style.cssText=`left:${Math.random()*100}%;background:${cs[i%5]};animation-delay:${Math.random()*.5}s;animation-duration:${1.5+Math.random()*1.2}s`;h.appendChild(e)}}
 $("paddf").onclick=()=>{drawFr();show("fr")};
 function endFx(res){if(res==="d"||!G.over)return;const win=res==="w"?G.color:(G.color==="w"?"b":"w"),lose=win==="w"?"b":"w";
  game.board().forEach((r,ri)=>r.forEach((p,fi)=>{if(p&&p.type==="k"){const sq="abcdefgh"[fi]+(8-ri),el=P[sq];if(!el||el.querySelector(".won")||el.classList.contains("fall"))return;
@@ -449,8 +464,8 @@ function evalAll(R,tok){const N=R.n+1,fens=R.fens;let next=0;
    const r={};w.onmessage=e=>{const l=e.data;if(typeof l!=="string"||tok!==RVTOK)return;
     if(l.startsWith("info")&&l.includes(" pv ")){const m=l.match(/multipv (\d+).*?score (cp|mate) (-?\d+).*? pv (\S+)/);if(m){const v=+m[3];r[m[1]]={s:m[2]==="mate"?(v>0?1e4-v:-1e4-v):v,u:m[4]}}}
     else if(l.startsWith("bestmove")){R.ev[i]=r;fin();job(w)}};
-   w.postMessage("position fen "+fens[i]);w.postMessage("go movetime 300")};
-  const nw=Math.max(1,Math.min(3,(navigator.hardwareConcurrency||2)-1,N));
+   w.postMessage("position fen "+fens[i]);w.postMessage("go movetime 250")};
+  const nw=Math.max(1,Math.min(2,(navigator.hardwareConcurrency||2)-1,N));
   for(let k=0;k<nw;k++){const w=new Worker(URL.createObjectURL(new Blob([SFC],{type:"text/javascript"})));RVW.push(w);w.postMessage("uci");w.postMessage("setoption name MultiPV value 2");w.postMessage("setoption name Hash value 8");job(w)}})}
 
 /* fast playback of the whole game while the engine works */
@@ -462,7 +477,6 @@ function rvScan(tok){const R=RV;let j=0;const dl=Math.max(30,Math.min(110,4200/M
 
 async function analyze(rec,back){RVBACK=back||"home";rvStop();const tok=RVTOK;RV=null;show("rv");rvPhase("scan");
  ["rvsum","rms","rvcoach","rar","rbd"].forEach(k=>$(k).innerHTML="");$("rvs").textContent=T("loading");$("rvpb").style.width="0%";
- $("rvg1").src=PIECE("b","n");$("rvg2").src=PIECE("w","b");
  while(!SFC){await new Promise(r=>setTimeout(r,200));if(tok!==RVTOK)return}
  const g=new Chess(),fens=[g.fen()],mvs=[];
  for(const u of rec.moves){const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});if(!m)break;mvs.push(m);fens.push(g.fen())}
