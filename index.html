@@ -39,6 +39,7 @@ input[type=range]{width:100%;accent-color:var(--ac);height:30px}
 .l{background-image:var(--wl)}.d{background-image:var(--wd)}
 .sel::before,.last::before{content:"";position:absolute;inset:0;background:rgba(255,226,60,.45)}.last::before{background:rgba(255,215,0,.32)}
 .hint::after{content:"";position:absolute;left:36%;top:36%;width:28%;height:28%;border-radius:50%;background:rgba(30,15,0,.3)}
+.rk{width:30px;text-align:center;font-weight:700;color:var(--mu);font-size:16px}
 .cap::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 58%,rgba(20,10,0,.34) 60%)}
 .addf{background:#34412a;color:#9ccc65;border:0;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:0 auto 4px}
 .pc{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transition:transform .26s cubic-bezier(.3,.75,.2,1),opacity .2s;will-change:transform}
@@ -59,7 +60,7 @@ input[type=range]{width:100%;accent-color:var(--ac);height:30px}
 </style></head><body>
 
 <div id="home" class="v on">
-  <div style="display:flex;justify-content:flex-end"><button class="ib" id="fbtn">👥</button></div>
+  <div style="display:flex;justify-content:flex-end;gap:8px"><button class="ib" id="lbtn">🏆</button><button class="ib" id="fbtn">👥</button></div>
   <div class="card" id="hcard" style="cursor:pointer">
     <div class="row"><div class="av" id="hav"></div>
       <div class="sp"><b id="hname"></b><div class="st" id="hst"></div></div>
@@ -87,6 +88,12 @@ input[type=range]{width:100%;accent-color:var(--ac);height:30px}
   <div class="acts"><button class="btn g" id="back1" data-t="home"></button><button class="btn" id="start" data-t="start"></button></div>
 </div>
 
+<div id="lb" class="v">
+  <button class="back" id="lbback">←</button>
+  <h3 data-t="lb" style="font-size:20px;margin:0 0 2px"></h3><div class="mu" data-t="lbNote" style="margin-bottom:10px"></div>
+  <div id="lbl"></div>
+</div>
+
 <div id="fr" class="v">
   <button class="back" id="frback">←</button>
   <div class="card"><h3 data-t="time"></h3><div class="chips" id="ftimes"></div></div>
@@ -111,11 +118,11 @@ const tg=window.Telegram&&Telegram.WebApp;
 if(tg){tg.ready();tg.expand();try{tg.setHeaderColor("#1c1c1e");tg.setBackgroundColor("#1c1c1e")}catch(e){}}
 const $=id=>document.getElementById(id);
 const L={
-en:{play:"Play",news:"Chess news",ach:"Achievements",mode:"Mode",bot:"vs Bot",friend:"With friend",online:"Online",soon:"soon",time:"Time (min)",level:"Bot level",start:"Start",resign:"Resign",win:"You won!",lose:"You lost",draw:"Draw",home:"Home",again:"Play again",wxp:"Weekly XP",txp:"Total XP",loading:"Loading engine...",think:"Thinking...",games:"Games",wins:"Wins",days:"days",gain:"XP",joined:"Joined",invF:"Invite a friend",invite:"Invite",onl:"online",offl:"offline",friends:"Friends",invTxt:"invites you to play",acc:"Accept",decl:"Decline",declined:"Invitation declined",added:"Friend added!",share:"Play chess with me!",nofr:"No friends yet. Tap the button below to invite one."},
-uz:{play:"O'ynash",news:"Shaxmat yangiliklari",ach:"Yutuqlar",mode:"Rejim",bot:"Bot bilan",friend:"Do'st bilan",online:"Online",soon:"tez orada",time:"Vaqt (daqiqa)",level:"Bot darajasi",start:"Boshlash",resign:"Taslim",win:"Siz yutdingiz!",lose:"Siz yutqazdingiz",draw:"Durang",home:"Bosh sahifa",again:"Qayta",wxp:"Haftalik XP",txp:"Jami XP",loading:"Dvigatel yuklanmoqda...",think:"O'ylayapti...",games:"O'yinlar",wins:"G'alabalar",days:"kun",gain:"XP",joined:"Qo'shilgan",invF:"Do'st taklif qilish",invite:"Taklif",onl:"online",offl:"offline",friends:"Do'stlar",invTxt:"sizni o'yinga taklif qilmoqda",acc:"Qabul",decl:"Rad",declined:"Taklif rad etildi",added:"Do'st qo'shildi!",share:"Men bilan shaxmat o'ynang!",nofr:"Hozircha do'stlar yo'q. Pastdagi tugma bilan taklif qiling."},
-ru:{play:"Играть",news:"Новости шахмат",ach:"Достижения",mode:"Режим",bot:"С ботом",friend:"С другом",online:"Онлайн",soon:"скоро",time:"Время (мин)",level:"Уровень бота",start:"Начать",resign:"Сдаться",win:"Вы победили!",lose:"Вы проиграли",draw:"Ничья",home:"Домой",again:"Ещё раз",wxp:"XP за неделю",txp:"Всего XP",loading:"Загрузка движка...",think:"Думает...",games:"Игры",wins:"Победы",days:"дн.",gain:"XP",joined:"С нами с",invF:"Пригласить друга",invite:"Позвать",onl:"онлайн",offl:"офлайн",friends:"Друзья",invTxt:"приглашает вас сыграть",acc:"Принять",decl:"Отклонить",declined:"Приглашение отклонено",added:"Друг добавлен!",share:"Сыграем в шахматы!",nofr:"Друзей пока нет. Пригласите кого-нибудь кнопкой ниже."}};
+en:{play:"Play",news:"Chess news",ach:"Achievements",mode:"Mode",bot:"vs Bot",friend:"With friend",online:"Online",soon:"soon",time:"Time (min)",level:"Bot level",start:"Start",resign:"Resign",win:"You won!",lose:"You lost",draw:"Draw",home:"Home",again:"Play again",wxp:"Weekly XP",txp:"Total XP",loading:"Loading engine...",think:"Thinking...",games:"Games",wins:"Wins",days:"days",gain:"XP",joined:"Joined",invF:"Invite a friend",invite:"Invite",onl:"online",offl:"offline",friends:"Friends",invTxt:"invites you to play",acc:"Accept",decl:"Decline",declined:"Invitation declined",added:"Friend added!",share:"Play chess with me!",nofr:"No friends yet. Tap the button below to invite one.",lb:"Weekly ranking",lbNote:"Resets every Monday at 00:01 (Tashkent time)",you:"You",empty:"No players yet"},
+uz:{play:"O'ynash",news:"Shaxmat yangiliklari",ach:"Yutuqlar",mode:"Rejim",bot:"Bot bilan",friend:"Do'st bilan",online:"Online",soon:"tez orada",time:"Vaqt (daqiqa)",level:"Bot darajasi",start:"Boshlash",resign:"Taslim",win:"Siz yutdingiz!",lose:"Siz yutqazdingiz",draw:"Durang",home:"Bosh sahifa",again:"Qayta",wxp:"Haftalik XP",txp:"Jami XP",loading:"Dvigatel yuklanmoqda...",think:"O'ylayapti...",games:"O'yinlar",wins:"G'alabalar",days:"kun",gain:"XP",joined:"Qo'shilgan",invF:"Do'st taklif qilish",invite:"Taklif",onl:"online",offl:"offline",friends:"Do'stlar",invTxt:"sizni o'yinga taklif qilmoqda",acc:"Qabul",decl:"Rad",declined:"Taklif rad etildi",added:"Do'st qo'shildi!",share:"Men bilan shaxmat o'ynang!",nofr:"Hozircha do'stlar yo'q. Pastdagi tugma bilan taklif qiling.",lb:"Haftalik reyting",lbNote:"Har dushanba 00:01 da yangilanadi (Toshkent vaqti)",you:"Siz",empty:"Hozircha o'yinchilar yo'q"},
+ru:{play:"Играть",news:"Новости шахмат",ach:"Достижения",mode:"Режим",bot:"С ботом",friend:"С другом",online:"Онлайн",soon:"скоро",time:"Время (мин)",level:"Уровень бота",start:"Начать",resign:"Сдаться",win:"Вы победили!",lose:"Вы проиграли",draw:"Ничья",home:"Домой",again:"Ещё раз",wxp:"XP за неделю",txp:"Всего XP",loading:"Загрузка движка...",think:"Думает...",games:"Игры",wins:"Победы",days:"дн.",gain:"XP",joined:"С нами с",invF:"Пригласить друга",invite:"Позвать",onl:"онлайн",offl:"офлайн",friends:"Друзья",invTxt:"приглашает вас сыграть",acc:"Принять",decl:"Отклонить",declined:"Приглашение отклонено",added:"Друг добавлен!",share:"Сыграем в шахматы!",nofr:"Друзей пока нет. Пригласите кого-нибудь кнопкой ниже.",lb:"Рейтинг недели",lbNote:"Обновляется каждый понедельник в 00:01 (время Ташкента)",you:"Вы",empty:"Пока нет игроков"}};
 const U=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{};
-function wk(){const d=new Date(),m=new Date(d);m.setHours(0,1,0,0);m.setDate(d.getDate()-((d.getDay()+6)%7));if(d<m)m.setDate(m.getDate()-7);return m.getFullYear()+"-"+m.getMonth()+"-"+m.getDate()}
+function wk(){const d=new Date(Date.now()+5*36e5-6e4),m=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-((d.getUTCDay()+6)%7)));return m.toISOString().slice(0,10)}
 let S={elo:500,xp:0,wxp:0,wk:wk(),games:0,wins:0,coins:0,streak:0,best:0,last:"",lang:"en",joined:new Date().toISOString().slice(0,10)};
 try{Object.assign(S,JSON.parse(localStorage.getItem("chessS")||"{}"))}catch(e){}
 if(S.wk!==wk()){S.wk=wk();S.wxp=0}
@@ -248,6 +255,11 @@ function finish(res){if(G.over)return;G.over=true;thinking=false;updStat();clear
  $("mi").textContent=res==="w"?"🏆":res==="d"?"🤝":"😔";$("mt").textContent=T(res==="w"?"win":res==="d"?"draw":"lose");
  const d=S.elo-old;$("mx").textContent=`+${xp} ${T("gain")}`+(G.net?` · ♟ ${S.elo} (${d>=0?"+":""}${d})`:"");setTimeout(()=>$("modal").classList.add("on"),700)}
 $("paddf").onclick=()=>{drawFr();show("fr")};
+function drawLb(a){const med=["🥇","🥈","🥉"];
+ $("lbl").innerHTML=a.length?a.map((f,i)=>`<div class="card row" style="${f.id===window.ME?"outline:1.5px solid var(--ac)":""}"><div class="rk">${med[i]||i+1}</div><div class="av" style="width:38px;height:38px;${f.photo?`background-image:url('${esc(f.photo)}')`:""}">${f.photo?"":esc((f.name||"?")[0].toUpperCase())}</div><div class="sp"><b>${esc(f.name||"?")}</b></div><b>${f.xp} XP</b></div>`).join(""):`<p class="mu">${T("empty")}</p>`;
+ if(!a.some(f=>f.id===window.ME))$("lbl").innerHTML+=`<div class="card row"><div class="sp"><b>${T("you")}</b></div><b>${S.wxp} XP</b></div>`}
+$("lbtn").onclick=async()=>{show("lb");$("lbl").innerHTML='<p class="mu">…</p>';try{drawLb(window.net?await net.top():[])}catch(e){drawLb([])}};
+$("lbback").onclick=()=>show("home");
 const toast=m=>tg&&tg.showAlert?tg.showAlert(m):alert(m);
 window.startNet=startGame;
 window.netMove=m=>{if(G.over)return;const mv=game.move({from:m.from,to:m.to,promotion:m.p||"q"});if(mv){G.tw=m.tw;G.tb=m.tb;doMove(mv,true)}};
@@ -270,12 +282,12 @@ const BOT="Chesst1me_bot", APP="chessarena";   // masalan BOT="mening_bot", APP=
 /* ================================================================== */
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getDatabase,ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import {getDatabase,ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,query,orderByChild,limitToLast} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 try{
 const app=initializeApp({apiKey:"AIzaSyBvYt3cOO317LSI9FI1_Gm-Axn6hKl7J84",authDomain:"chess-time-61464.firebaseapp.com",databaseURL:"https://chess-time-61464-default-rtdb.europe-west1.firebasedatabase.app",projectId:"chess-time-61464",appId:"1:305142930133:web:e5feac2b781d86e0f5a05c"});
 const db=getDatabase(app),R=p=>ref(db,p);
 let gid0=localStorage.getItem("gid");if(!gid0){gid0="g"+Math.random().toString(36).slice(2,10);localStorage.setItem("gid",gid0)}
-const me=String(U.id||gid0);
+const me=String(U.id||gid0);window.ME=me;
 await signInAnonymously(getAuth(app));
 await set(R("users/"+me),{name:NAME,photo:U.photo_url||"",elo:S.elo});
 onValue(R(".info/connected"),s=>{if(s.val()){const p=R("presence/"+me);onDisconnect(p).set(false).then(()=>set(p,true))}});
@@ -293,7 +305,8 @@ async function begin(gid,oppId,color,time){const o=(await get(R("users/"+oppId))
  un.push(onChildAdded(R("games/"+gid+"/mv"),s=>{const m=s.val();if(m.by!==me)netMove(m)}));
  un.push(onValue(R("games/"+gid+"/res"),s=>{const v=s.val();if(v&&v!==me)netEnd()}))}
 window.net={
- sync(){set(R("users/"+me+"/elo"),S.elo)},
+ sync(){set(R("users/"+me+"/elo"),S.elo);if(S.wxp>0)set(R("weekly/"+S.wk+"/"+me),{name:NAME,photo:U.photo_url||"",xp:S.wxp})},
+ async top(){const s=await get(query(R("weekly/"+S.wk),orderByChild("xp"),limitToLast(50)));const a=[];s.forEach(c=>{a.push({id:c.key,...c.val()})});return a.reverse()},
  async invite(to,time){const gid=push(R("games")).key,col=Math.random()<.5?"w":"b";
   await set(R("games/"+gid),{w:col==="w"?me:to,b:col==="w"?to:me,time});
   await set(R("invites/"+to),{gid,from:me,name:NAME,time});
@@ -302,6 +315,6 @@ window.net={
  async accept(v){await remove(R("invites/"+me));const g=(await get(R("games/"+v.gid))).val();if(!g)return;await set(R("games/"+v.gid+"/ok"),true);begin(v.gid,v.from,g.w===me?"w":"b",g.time)},
  async decline(v){await remove(R("invites/"+me));await set(R("games/"+v.gid+"/ok"),false)},
  send(gid,mv,tw,tb){push(R("games/"+gid+"/mv"),{by:me,from:mv.from,to:mv.to,p:mv.promotion||"",tw,tb})},
- resign(gid){set(R("games/"+gid+"/res"),me)}};
+ resign(gid){set(R("games/"+gid+"/res"),me)}};net.sync();
 }catch(e){console.error("Firebase:",e)}
 </script></body></html>
