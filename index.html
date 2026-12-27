@@ -747,7 +747,7 @@ window.net={
  resign(gid){set(R("games/"+gid+"/res"),me)},
  draw(gid){set(R("games/"+gid+"/draw"),{by:me,st:"offer",n:Date.now()})},
  drawAns(gid,st,by){set(R("games/"+gid+"/draw"),{by,st,n:Date.now()})}};net.sync();
-}catch(e){console.error("Firebase:",e)}
+}catch(e){console.error("Firebase:",e);window.netErr=e.message||String(e)}
 
 })().catch(e=>{window.netErr=e.message||String(e)});
 </script><script>
