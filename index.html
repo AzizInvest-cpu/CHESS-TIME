@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <title>Chess</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
@@ -234,6 +234,12 @@ html,body{background-color:#312e2b;color:#eee}
 .pst{display:flex;margin-top:10px}.pst div{flex:1}.pst small{display:block;color:var(--mu);font-size:11px}
 .st1{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777;margin-right:5px}.st1.on{background:#81b64c}
 #fbtn.dotq svg{color:#e5534b}
+</style>
+<style>
+html,body,button,input,a,div,span,svg{touch-action:manipulation}
+#board,#board *,#rvb,#rvb *{touch-action:none}
+button,.sq,.pc,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pelo{display:block;font-style:normal;font-weight:800;font-size:14px;color:#81b64c}
 </style>
 </head><body>
 <div id="appbg"><img id="appg1" alt=""><img id="appg2" alt=""><img id="appg3" alt=""></div>
@@ -545,6 +551,9 @@ $("ohome").onclick=()=>{$("opt").classList.remove("on");home();show("home")};
 $("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("on")};
 let LAST=null,RV=null,RVBACK="home",SFC="",HI=[];
 const wp=c=>50+50*(2/(1+Math.exp(-.00368208*c))-1),VAL={p:1,n:3,b:3,r:5,q:9,k:0};
+/* aniqlikdan taxminiy o'yin ELO'si */
+function perf(l){if(l.length<10)return"ELO —";const x=acc(l),p=[[0,100],[40,200],[50,400],[60,700],[70,1000],[80,1450],[90,2050],[95,2400],[100,2800]];
+ let i=1;while(i<p.length-1&&x>p[i][0])i++;const[a,b]=p[i-1],[c,d]=p[i];return"≈ "+Math.round((b+(d-b)*(x-a)/(c-a))/50)*50+" ELO"}
 const acc=a=>a.length?Math.max(0,Math.min(100,a.reduce((t,l)=>t+103.1668*Math.exp(-.04354*l)-3.1669,0)/a.length)):100;
 /* ===== Game review (chess.com-style): fast scan -> summary -> step-by-step with badges ===== */
 const THUMB='<svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>';
@@ -632,7 +641,7 @@ async function analyze(rec,back){RVBACK=back||"home";rvStop();const tok=RVTOK;RV
 function rvSum(){const R=RV,me=R.rec.color,op=me==="w"?"b":"w",cnt={w:{},b:{}};
  R.mvs.forEach((m,i)=>{const k=R.cls[i];cnt[m.color][k]=(cnt[m.color][k]||0)+1});
  const row=(k,d)=>{const a=cnt[me][k]||0,b=cnt[op][k]||0,c=CL[k][1];return`<div class="sr${a||b?"":" z"}" style="animation-delay:${d*45}ms"><span class="sl">${bdg(k)} ${T(k)}</span><b style="color:${c}">${a}</b><b style="color:${c}">${b}</b></div>`};
- $("rvsum").innerHTML=`<div class="rvp"><div class="sum2"><div><b>${Math.round(acc(R.loss[me]))}%</b><span>${T("you")} · ${T("accu")}</span></div><div style="animation-delay:80ms"><b>${Math.round(acc(R.loss[op]))}%</b><span>${esc(R.rec.opp||"?")} · ${T("accu")}</span></div></div>`
+ $("rvsum").innerHTML=`<div class="rvp"><div class="sum2"><div><b>${Math.round(acc(R.loss[me]))}%</b><em class="pelo">${perf(R.loss[me])}</em><span>${T("you")} · ${T("accu")}</span></div><div style="animation-delay:80ms"><b>${Math.round(acc(R.loss[op]))}%</b><em class="pelo">${perf(R.loss[op])}</em><span>${esc(R.rec.opp||"?")} · ${T("accu")}</span></div></div>`
   +`<div class="sr h"><span></span><span>${T("you")}</span><span>${esc((R.rec.opp||"?").slice(0,7))}</span></div>`+ORD.map((k,d)=>row(k,d)).join("")+`</div><button class="btn wide" id="rvgo">${T("rvstart")}</button>`}
 function rvStart(){const R=RV;rvPhase("rev");R.i=0;R.bst=false;rvBuild(R.fens[0]);
  let h="";R.mvs.forEach((m,k)=>{if(m.color==="w")h+=`<i>${k/2+1}.</i>`;h+=`<b class="rm" data-i="${k+1}">${esc(m.san)}${bdg(R.cls[k])}</b>`});
