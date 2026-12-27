@@ -208,6 +208,16 @@ button,input{font-family:inherit}
 #modal .card,#inv .card,#opt .card,#drw .card{border-radius:8px;padding:14px;width:min(80vw,280px)}#modal .card.mc{padding:0 14px 12px}
 .mc::before{height:90px;margin:0 -14px}.mic{width:60px;height:60px;font-size:30px;margin-top:-64px}#mt{font-size:20px}
 </style>
+<style>
+/* kompyuter (sichqoncha) uchun */
+@media (hover:hover) and (pointer:fine){
+ body{max-width:480px;margin:0 auto}
+ button,.chip,.sq,#board,a{cursor:pointer}
+ #game #board{width:min(100%,max(260px,calc(100vh - 250px)));margin:6px auto}
+ #demo{width:min(100%,max(240px,calc(100vh - 260px)))}
+ #nav,#chat{max-width:480px;margin:0 auto}
+}
+</style>
 </head><body>
 <div id="appbg"><img id="appg1" alt=""><img id="appg2" alt=""><img id="appg3" alt=""></div>
 
@@ -685,14 +695,17 @@ dReset();dStep();
 const BOT="Chesst1me_bot", APP="chessarena";   // masalan BOT="mening_bot", APP="app" (agar Main Mini App bo'lsa APP bo'sh qoladi)
 /* ================================================================== */
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,signInWithCustomToken} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getDatabase,ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,query,orderByChild,limitToLast} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 try{
 const app=initializeApp({apiKey:"AIzaSyBvYt3cOO317LSI9FI1_Gm-Axn6hKl7J84",authDomain:"chess-time-61464.firebaseapp.com",databaseURL:"https://chess-time-61464-default-rtdb.europe-west1.firebasedatabase.app",projectId:"chess-time-61464",appId:"1:305142930133:web:e5feac2b781d86e0f5a05c"});
 const db=getDatabase(app),R=p=>ref(db,p);
-let gid0=localStorage.getItem("gid");if(!gid0){gid0="g"+Math.random().toString(36).slice(2,10);localStorage.setItem("gid",gid0)}
-const me=String(U.id||gid0);window.ME=me;
-await signInAnonymously(getAuth(app));
+/* Telegram foydalanuvchisini server tekshiradi */
+const AUTH="https://chess-bot.azizbekestimado.workers.dev/auth";
+const res=await fetch(AUTH,{method:"POST",body:(tg&&tg.initData)||""});
+if(!res.ok)throw new Error("auth "+res.status);
+const cred=await signInWithCustomToken(getAuth(app),(await res.json()).token);
+const me=cred.user.uid;window.ME=me;
 await set(R("users/"+me),{name:NAME,photo:U.photo_url||"",elo:S.elo});
 onValue(R(".info/connected"),s=>{if(s.val()){const p=R("presence/"+me);onDisconnect(p).set(false).then(()=>set(p,true))}});
 window.inviteLink=()=>BOT===""?"":"https://t.me/"+BOT+(APP?"/"+APP:"")+"?startapp=f_"+me;
