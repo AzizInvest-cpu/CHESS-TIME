@@ -223,6 +223,18 @@ html,body{background-color:#312e2b;color:#eee}
 .noar .nw .im{height:48px}
 .nogap .row>*+*{margin-left:8px}.nogap .st>*{margin-right:12px}
 </style>
+<style>
+.ag .a.md{display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(180deg,#3a3835,#262421);border:1px solid #454341;border-radius:8px;padding:8px 4px;opacity:1}
+.a.md svg{width:46px;height:55px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}.a.md b{font-size:15px}.a.md small{font-size:10px;color:var(--mu)}
+.a.md:not(.on) b{color:#8b8987}.a.md u{width:80%;height:4px;background:#1c1b19;border-radius:2px;overflow:hidden}.a.md s{display:block;height:100%;background:#81b64c}
+.sq.pmd::after{content:"";position:absolute;left:36%;top:36%;width:28%;height:28%;border-radius:50%;background:rgba(20,20,20,.3)}
+.sq.pmc::after{content:"";position:absolute;left:4%;top:4%;width:80%;height:80%;border-radius:50%;border:4px solid rgba(20,20,20,.3)}
+#pm{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.65);z-index:70;align-items:center;justify-content:center}#pm.on{display:flex}
+#pm .card{width:260px;text-align:center;background:#262421}#pm .av{margin:8px auto}#pm .wide{width:100%;margin-top:8px}
+.pst{display:flex;margin-top:10px}.pst div{flex:1}.pst small{display:block;color:var(--mu);font-size:11px}
+.st1{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777;margin-right:5px}.st1.on{background:#81b64c}
+#fbtn.dotq svg{color:#e5534b}
+</style>
 </head><body>
 <div id="appbg"><img id="appg1" alt=""><img id="appg2" alt=""><img id="appg3" alt=""></div>
 
@@ -293,7 +305,7 @@ html,body{background-color:#312e2b;color:#eee}
   <div id="board"><div id="sqs"></div><div id="pcs"></div></div>
   <div class="row"><div class="av" id="gav" style="width:38px;height:38px"></div><div class="sp"><b id="gname"></b><div class="mu" id="gstat"></div></div><div class="clk" id="ck2"></div></div>
   </div>
-  <div id="gbar"><button data-a="opt"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-t="options"></span></button><button data-a="draw"><svg viewBox="0 0 24 24"><path d="M6 9.5h12M6 14.5h12"/></svg><span data-t="draw"></span></button><button data-a="resign"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 4 2.5 4H6"/></svg><span data-t="resign"></span></button><button data-a="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Chat</span></button><button data-a="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>&nbsp;</span></button><button data-a="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><span>&nbsp;</span></button></div>
+  <div id="gbar"><button data-a="opt"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-t="options"></span></button><button data-a="draw"><svg viewBox="0 0 24 24"><path d="M6 9.5h12M6 14.5h12"/></svg><span data-t="draw"></span></button><button data-a="resign"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 4 2.5 4H6"/></svg><span data-t="resign"></span></button><button data-a="flip"><svg viewBox="0 0 24 24"><path d="M7 4 3 8l4 4V9h11V7H7zm10 8v3H6v2h11v3l4-4z"/></svg><span data-t="flipS"></span></button><button data-a="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Chat</span></button><button data-a="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>&nbsp;</span></button><button data-a="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><span>&nbsp;</span></button></div>
 </div>
 
 <div id="toast"></div>
@@ -360,10 +372,12 @@ const ACH=[["🎮","games",[1,5,10,25,50,100,250,500]],["🏆","wins",[1,5,10,25
 function home(){setAv($("hav"));$("hname").textContent=NAME;
  $("hst").innerHTML=`<span>♟ ${S.elo}</span><span>🔥 ${S.streak}</span><span>🪙 ${S.coins}</span>`;
  $("hxp").textContent=`${T("wxp")}: ${S.wxp} · ${T("txp")}: ${S.xp}`}
+const METAL=[["#f3b98a","#a8622f"],["#f4f6f8","#8d99a6"],["#ffe58a","#c58a0a"],["#bff4ff","#2f8fb5"],["#6a6866","#3b3a38"]];
+function medal(t,e,id){const[c,d]=METAL[t];return`<svg viewBox="0 0 64 76"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs><path d="M14 0h14l10 30H24z" fill="${t<4?"#c0392b":"#555"}"/><path d="M50 0H36L26 30h14z" fill="${t<4?"#2e6da4":"#4a4a4a"}"/><circle cx="32" cy="49" r="25" fill="url(#${id})" stroke="${d}" stroke-width="2"/><circle cx="32" cy="49" r="18" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><text x="32" y="56" font-size="20" text-anchor="middle" opacity="${t<4?1:.35}">${e}</text></svg>`}
 function prof(){setAv($("pav"));$("pname").textContent=NAME;$("pelo").textContent="♟ "+S.elo+" · "+T("wxp")+": "+S.wxp;
  $("pj").textContent=T("joined")+" "+S.joined.split("-").reverse().join(".");$("pg").textContent=S.games;$("pw").textContent=S.wins;
  $("pstr").textContent=S.streak+" "+T("days");$("pxp").textContent=S.xp+" XP";let on=0,tot=0;
- $("pach").innerHTML=ACH.map(([e,k,ns])=>`<div class="ag">`+ns.map(n=>{tot++;const o=S[k]>=n;if(o)on++;return`<div class="a ${o?"on":""}"><b>${e}</b>${n}<br>${k==="best"?T("days"):T(k)}</div>`}).join("")+`</div>`).join("");
+ $("pach").innerHTML=ACH.map(([e,k,ns])=>`<div class="ag">`+ns.map((n,i)=>{tot++;const o=S[k]>=n;if(o)on++;const t=i<2?0:i<4?1:i<6?2:3;return`<div class="a md ${o?"on":""}">${medal(o?t:4,e,"m"+k+i)}<b>${n}</b><small>${k==="best"?T("days"):T(k)}</small><u><s style="width:${Math.min(100,S[k]/n*100)}%"></s></u></div>`}).join("")+`</div>`).join("");
  $("pcnt").textContent=on+"/"+tot;loadHist()}
 $("hcard").onclick=()=>{prof();show("prof")};$("pback").onclick=()=>show("home");
 
@@ -425,7 +439,7 @@ function animMove(mv){const el=P[mv.from];const cs=mv.flags.includes("e")?mv.to[
  if(mv.promotion&&el&&el.firstChild.tagName==="IMG")el.firstChild.src=PIECE(mv.color,mv.promotion)}
 
 function startGame(cfg){cfg=cfg||{};game=new Chess();pre=null;$("msgs").innerHTML="";$("chat").classList.remove("on");sel=null;lastMove=[];thinking=false;dr=null;const t=(cfg.time||SET.time)*60;
- const o=cfg.opp;G={bot:o?(o.elo||500):SET.bot,color:cfg.color||(Math.random()<.5?"w":"b"),tw:t,tb:t,over:false,net:!!cfg.gid,gid:cfg.gid};
+ const o=cfg.opp;G={oid:o&&o.id,bot:o?(o.elo||500):SET.bot,color:cfg.color||(Math.random()<.5?"w":"b"),tw:t,tb:t,over:false,net:!!cfg.gid,gid:cfg.gid};
  $("oname").textContent=o?o.name:"Bot · "+G.bot;$("oav").style.backgroundImage=o&&o.photo?`url(${o.photo})`:"";$("oav").textContent=o?(o.photo?"":(o.name||"?")[0].toUpperCase()):"🤖";$("gname").textContent=NAME;$("gstat").textContent="♟ "+S.elo;setAv($("gav"));
  VIEW=null;G.fl=false;chatBtn.style.display=G.net?"":"none";chatBtn.classList.remove("new");show("game");sync();updHL();updClk();updStat();updList();clearInterval(G.iv);G.iv=setInterval(tick,100);if(G.color==="b"&&!G.net)botMove()}
 $("start").onclick=()=>startGame();
@@ -508,6 +522,7 @@ function updList(){const h=game.history(),cur=plyNow();let t="";
 $("mvs").onclick=e=>{const p=e.target.dataset.p;if(p&&G.over!==undefined)gotoPly(+p)};
 $("gbar").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
  if(a==="draw")offerDraw();else if(a==="prev")gotoPly(plyNow()-1);else if(a==="next")gotoPly(plyNow()+1);
+ else if(a==="flip"){$("oflip").click()}
  else if(a==="chat"){chatBtn.classList.remove("new");$("chat").classList.add("on")}
  else if(a==="opt"){preTxt();$("osnd").textContent=T(S.mute?"sndOff":"sndOn");$("orev").style.display=$("ohome").style.display=G.over?"":"none";$("opt").classList.add("on")}
  else if(a==="resign"&&!G.over){const go=()=>{if(G.net&&window.net)net.resign(G.gid);finish("l")};tg&&tg.showConfirm?tg.showConfirm(T("cres"),ok=>ok&&go()):confirm(T("cres"))&&go()}};
@@ -652,8 +667,8 @@ $("rvback").onclick=()=>{rvStop();show(RVBACK);if(RVBACK==="home")home()};
 $("mr").onclick=()=>{$("modal").classList.remove("on");analyze(LAST,"home")};
 function loadHist(){if(!window.net)return;net.hist().then(a=>{HI=a;$("hist").innerHTML=a.map((r,i)=>`<div class="card row" data-i="${i}" style="cursor:pointer"><div style="font-size:22px">${r.res==="w"?"🏆":r.res==="d"?"🤝":"😔"}</div><div class="sp"><b>${esc(r.opp||"?")}</b><div class="mu">${new Date(r.t).toLocaleDateString()} · ${r.moves.length} ${T("moves")}</div></div><span class="mu">${T("rev")} ›</span></div>`).join("")}).catch(()=>{})}
 $("hist").onclick=e=>{const c=e.target.closest("[data-i]");if(c)analyze(HI[+c.dataset.i],"prof")};
-function drawLb(a){const med=["🥇","🥈","🥉"];
- $("lbl").innerHTML=a.length?a.map((f,i)=>`<div class="card row" style="${f.id===window.ME?"outline:1.5px solid var(--ac)":""}"><div class="rk">${med[i]||i+1}</div><div class="av" style="width:38px;height:38px;${f.photo?`background-image:url('${esc(f.photo)}')`:""}">${f.photo?"":esc((f.name||"?")[0].toUpperCase())}</div><div class="sp"><b>${esc(f.name||"?")}</b></div><b>${f.xp} XP</b></div>`).join(""):`<p class="mu">${T("empty")}</p>`;
+function drawLb(a){window.LB=a;const med=["🥇","🥈","🥉"];
+ $("lbl").innerHTML=a.length?a.map((f,i)=>`<div class="card row" data-u="${esc(f.id)}" style="${f.id===window.ME?"outline:1.5px solid var(--ac)":""}"><div class="rk">${med[i]||i+1}</div><div class="av" style="width:38px;height:38px;${f.photo?`background-image:url('${esc(f.photo)}')`:""}">${f.photo?"":esc((f.name||"?")[0].toUpperCase())}</div><div class="sp"><b>${esc(f.name||"?")}</b></div><b>${f.xp} XP</b></div>`).join(""):`<p class="mu">${T("empty")}</p>`;
  if(!a.some(f=>f.id===window.ME))$("lbl").innerHTML+=`<div class="card row"><div class="sp"><b>${T("you")}</b></div><b>${S.wxp} XP</b></div>`}
 $("lbtn").onclick=async()=>{show("lb");$("lbl").innerHTML='<p class="mu">…</p>';try{drawLb(window.net?await net.top():[])}catch(e){drawLb([])}};
 $("lbback").onclick=()=>show("home");
@@ -663,6 +678,27 @@ window.netMove=m=>{if(G.over)return;const mv=game.move({from:m.from,to:m.to,prom
 window.netEnd=()=>finish("w");
 $("ftimes").innerHTML=[3,5,10,15,30].map(t=>`<span class="chip ${t===SET.time?"on":""}" data-tm="${t}">${t}</span>`).join("");
 $("ftimes").onclick=e=>{const t=e.target.dataset.tm;if(!t)return;SET.time=+t;[...$("ftimes").children].forEach(c=>c.classList.toggle("on",c===e.target))};
+const TXT={uz:["Do'stlikka taklif","So'rov yuborildi","Do'stingiz ✓","Qabul qilish","Rad etish","Do'stlik so'rovlari","Xatolik yuz berdi","Aylantirish"],ru:["Добавить в друзья","Запрос отправлен","У вас в друзьях ✓","Принять","Отклонить","Заявки в друзья","Произошла ошибка","Повернуть"],en:["Add friend","Request sent","Friends ✓","Accept","Decline","Friend requests","Something went wrong","Flip"]};
+const tx=i=>(TXT[S.lang]||TXT.en)[i],SENT={};
+for(const l in TXT)L[l].flipS=TXT[l][7];
+document.querySelector("[data-a=flip] span").textContent=tx(7);
+const ava=(f,z)=>`<div class="av" style="width:${z}px;height:${z}px;${f.photo?`background-image:url('${esc(f.photo)}')`:""}">${f.photo?"":esc((f.name||"?")[0].toUpperCase())}</div>`;
+const pm=document.createElement("div");pm.id="pm";document.body.appendChild(pm);
+const reqBox=document.createElement("div");$("frl").before(reqBox);
+window.drawReq=()=>{const a=Object.entries(window.REQ||{});$("fbtn").classList.toggle("dotq",a.length>0);
+ reqBox.innerHTML=a.length?`<h3>${tx(5)}</h3>`+a.map(([id,f])=>`<div class="card row" data-u="${esc(id)}">${ava(f,36)}<div class="sp"><b>${esc(f.name)}</b></div><button class="btn" data-ok="${esc(id)}">${tx(3)}</button><button class="btn g" data-no="${esc(id)}">✕</button></div>`).join(""):""};
+const fail=()=>toast(tx(6));
+reqBox.onclick=e=>{const d=e.target.dataset;if(d.ok)net.accept2(d.ok).catch(fail);else if(d.no)net.reject(d.no).catch(fail);else{const r=e.target.closest("[data-u]");if(r)openUser(r.dataset.u)}};
+async function openUser(id){if(!window.net||!id||id===window.ME)return;let u;try{u=await net.user(id)}catch(e){fail();return}
+ const fr=!!(window.FR||{})[id],rq=!!(window.REQ||{})[id];
+ pm.innerHTML=`<div class="card">${ava(u,72)}<h3>${esc(u.name)}</h3><div class="mu"><i class="st1 ${u.on?"on":""}"></i>${u.on?T("onl"):T("offl")}</div><div class="pst"><div><b>♟ ${esc(u.elo||500)}</b><small>${T("rating")}</small></div><div><b>${esc(u.xp)}</b><small>${T("wxp")}</small></div></div><button class="btn wide" id="pmadd" ${fr||SENT[id]?"disabled":""}>${tx(fr?2:rq?3:SENT[id]?1:0)}</button><button class="btn g wide" id="pmx">✕</button></div>`;
+ pm.classList.add("on");$("pmx").onclick=()=>pm.classList.remove("on");
+ $("pmadd").onclick=async()=>{const b=$("pmadd");b.disabled=true;try{if(rq){await net.accept2(id);b.textContent=tx(2)}else{await net.ask(id);SENT[id]=1;b.textContent=tx(1)}}catch(e){b.disabled=false;fail()}}}
+pm.onclick=e=>{if(e.target===pm)pm.classList.remove("on")};
+$("lbl").onclick=e=>{const r=e.target.closest("[data-u]");if(r)openUser(r.dataset.u)};
+[$("oav"),$("oname")].forEach(el=>el.onclick=()=>{if(G.net)openUser(G.oid)});
+/* oldindan yurish soyalari */
+const hl0=updHL;updHL=function(){hl0();const p=sel&&!S.nopre&&!G.over&&VIEW===null&&game.turn()!==G.color;for(const n in Q){const ok=p&&reach(sel,n);Q[n].classList.toggle("pmd",!!(ok&&!game.get(n)));Q[n].classList.toggle("pmc",!!(ok&&game.get(n)))}};
 window.drawFr=()=>{const a=Object.values(window.FR||{}).filter(f=>f.name).sort((x,y)=>(y.on?1:0)-(x.on?1:0));
  $("frl").innerHTML=a.length?a.map(f=>`<div class="card row"><div class="av" style="${f.photo?`background-image:url('${esc(f.photo)}')`:""}">${f.photo?"":esc(f.name[0].toUpperCase())}<i class="dot ${f.on?"on":""}"></i></div><div class="sp"><b>${esc(f.name)}</b><div class="mu">♟ ${esc(f.elo||500)} · ${f.on?T("onl"):T("offl")}</div></div><button class="btn" data-id="${esc(f.id)}" ${f.on?"":"disabled style='opacity:.4'"}>${T("invite")}</button></div>`).join(""):`<p class="mu">${T("nofr")}</p>`};
 $("frl").onclick=e=>{const id=e.target.dataset&&e.target.dataset.id;if(id&&window.net)net.invite(id,SET.time)};
@@ -722,9 +758,10 @@ onValue(R("friends/"+me),s=>{Object.keys(s.val()||{}).forEach(id=>{if(FR[id])ret
  onValue(R("users/"+id),x=>{Object.assign(FR[id],x.val()||{});drawFr()});onValue(R("presence/"+id),x=>{FR[id].on=!!x.val();drawFr()})});drawFr()});
 onValue(R("invites/"+me),s=>{const v=s.val();if(v&&G.over)showInvite(v);else if(!v)hideInvite()});
 let un=[];
+onValue(R("requests/"+me),s=>{window.REQ=s.val()||{};drawReq()});
 window.netStop=()=>{un.forEach(f=>f());un=[]};
 async function begin(gid,oppId,color,time){const o=(await get(R("users/"+oppId))).val()||{name:"?"};netStop();
- startNet({gid,opp:o,color,time});
+ startNet({gid,opp:{...o,id:oppId},color,time});
  un.push(onChildAdded(R("games/"+gid+"/mv"),s=>{const m=s.val();if(m.by!==me)netMove(m)}));
  un.push(onValue(R("games/"+gid+"/res"),s=>{const v=s.val();if(v&&v!==me)netEnd()}));
  un.push(onChildAdded(R("games/"+gid+"/chat"),s=>netChat(s.val())));
@@ -744,6 +781,10 @@ window.net={
  async decline(v){await remove(R("invites/"+me));await set(R("games/"+v.gid+"/ok"),false)},
  send(gid,mv,tw,tb){push(R("games/"+gid+"/mv"),{by:me,from:mv.from,to:mv.to,p:mv.promotion||"",tw,tb})},
  chat(gid,text){return Promise.resolve(push(R("games/"+gid+"/chat"),{by:me,text}))},
+ async user(id){const g=async p=>(await get(R(p))).val(),[u,on,w]=await Promise.all([g("users/"+id),g("presence/"+id),g("weekly/"+S.wk+"/"+id)]);return{...(u||{name:"?"}),on:!!on,xp:(w&&w.xp)||0}},
+ ask(id){return set(R("requests/"+id+"/"+me),{name:NAME,photo:U.photo_url||""})},
+ async accept2(id){await update(ref(db),{["friends/"+me+"/"+id]:true,["friends/"+id+"/"+me]:true});await remove(R("requests/"+me+"/"+id))},
+ reject(id){return remove(R("requests/"+me+"/"+id))},
  resign(gid){set(R("games/"+gid+"/res"),me)},
  draw(gid){set(R("games/"+gid+"/draw"),{by:me,st:"offer",n:Date.now()})},
  drawAns(gid,st,by){set(R("games/"+gid+"/draw"),{by,st,n:Date.now()})}};net.sync();
